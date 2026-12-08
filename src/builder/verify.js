@@ -8,6 +8,7 @@ import { ROOT } from "./config.js";
 const REQUIRED = [
   "dist/index.html",
   "dist/about.html",
+  "dist/research.html",
   "dist/work.html",
   "dist/contact.html",
   "dist/blog/index.html",
@@ -42,6 +43,7 @@ async function verifyRuntimeContracts() {
     ["dist/index.html", 'data-nav="home" class="is-current"'],
     ["dist/blog/index.html", 'data-nav="home" class="is-current"'],
     ["dist/about.html", 'data-nav="about" class="is-current"'],
+    ["dist/research.html", 'data-nav="research" class="is-current"'],
     ["dist/work.html", 'data-nav="work" class="is-current"'],
     ["dist/contact.html", 'data-nav="contact" class="is-current"'],
   ];
