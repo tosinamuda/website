@@ -20,7 +20,7 @@ function buildBar(video) {
   bar.className = "demo-bar";
   bar.innerHTML =
     '<button type="button" class="demo-toggle"></button>' +
-    '<div class="demo-progress" aria-hidden="true"><span></span></div>' +
+    '<input type="range" class="demo-seek" min="0" max="1000" value="0" step="1" aria-label="Seek demo video" />' +
     '<span class="demo-label">Demo video</span>';
   frame.append(bar);
   return bar;
@@ -33,7 +33,7 @@ function wire(video) {
   }
   const bar = buildBar(video);
   const toggle = bar.querySelector(".demo-toggle");
-  const fill = bar.querySelector(".demo-progress span");
+  const seek = bar.querySelector(".demo-seek");
   const label = bar.querySelector(".demo-label");
 
   const showState = () => {
@@ -47,8 +47,22 @@ function wire(video) {
   video.addEventListener("click", flip);
   video.addEventListener("play", showState);
   video.addEventListener("pause", showState);
+  let dragging = false;
+  const showProgress = (fraction) => {
+    seek.value = String(Math.round(fraction * 1000));
+    seek.style.setProperty("--progress", `${fraction * 100}%`);
+  };
   video.addEventListener("timeupdate", () => {
-    if (video.duration) fill.style.width = `${(video.currentTime / video.duration) * 100}%`;
+    if (video.duration && !dragging) showProgress(video.currentTime / video.duration);
+  });
+  seek.addEventListener("pointerdown", () => (dragging = true));
+  seek.addEventListener("pointerup", () => (dragging = false));
+  seek.addEventListener("change", () => (dragging = false));
+  seek.addEventListener("input", () => {
+    if (!video.duration) return;
+    const fraction = Number(seek.value) / 1000;
+    video.currentTime = fraction * video.duration;
+    showProgress(fraction);
   });
   const showLength = () => (label.textContent = `Demo video · ${formatLength(video.duration)}`);
   if (video.readyState >= 1) showLength();

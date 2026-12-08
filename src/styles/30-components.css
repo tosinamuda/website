@@ -625,8 +625,39 @@
   .demo-toggle:hover { border-color: var(--accent); color: var(--accent); }
   .demo-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   .demo-toggle svg { width: 0.75rem; height: 0.75rem; fill: currentColor; }
-  .demo-progress { flex: 1; height: 3px; background: var(--rule); border-radius: 2px; overflow: hidden; }
-  .demo-progress span { display: block; height: 100%; width: 0; background: var(--accent); }
+  .demo-seek {
+    --progress: 0%;
+    flex: 1;
+    height: 1.25rem;
+    margin: 0;
+    background: transparent;
+    cursor: pointer;
+    appearance: none;
+  }
+  .demo-seek::-webkit-slider-runnable-track {
+    height: 4px;
+    border-radius: 2px;
+    background: linear-gradient(to right, var(--accent) var(--progress), var(--rule) var(--progress));
+  }
+  .demo-seek::-moz-range-track { height: 4px; border-radius: 2px; background: var(--rule); }
+  .demo-seek::-moz-range-progress { height: 4px; border-radius: 2px; background: var(--accent); }
+  .demo-seek::-webkit-slider-thumb {
+    appearance: none;
+    width: 0.875rem;
+    height: 0.875rem;
+    margin-top: -5px;
+    border-radius: 50%;
+    background: var(--accent);
+    border: 2px solid var(--paper);
+  }
+  .demo-seek::-moz-range-thumb {
+    width: 0.875rem;
+    height: 0.875rem;
+    border-radius: 50%;
+    background: var(--accent);
+    border: 2px solid var(--paper);
+  }
+  .demo-seek:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
   .demo-label { white-space: nowrap; letter-spacing: 0.06em; text-transform: uppercase; }
 
   /* Study card (used on /work for the MSc) */
