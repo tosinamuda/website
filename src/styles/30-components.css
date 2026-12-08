@@ -587,8 +587,16 @@
   }
   .cta .cta-primary { background: var(--accent); color: var(--paper); }
   .cta .cta-primary:hover { background: color-mix(in srgb, var(--accent) 85%, black); }
-  .cta .cta-secondary { color: var(--accent); }
-  .cta .cta-secondary:hover { background: var(--accent-soft); }
+  .cta .cta-icon {
+    display: grid;
+    place-items: center;
+    padding: 0;
+    width: 2.375rem;
+    color: var(--ink);
+    border-color: var(--rule);
+  }
+  .cta .cta-icon:hover { color: var(--accent); border-color: var(--accent); }
+  .cta .cta-icon svg { width: 1.125rem; height: 1.125rem; fill: currentColor; }
 
   /* Demo video player bar, added by components/demo-video.js */
   .demo-frame { border: 1px solid var(--rule); border-radius: 6px; overflow: hidden; background: var(--rule-2); }
