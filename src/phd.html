@@ -131,6 +131,7 @@
       }
       .shot.phone { border-radius: 1.25rem; border: 6px solid var(--ink); }
       .shot video { display: block; width: 100%; height: auto; }
+      .shot video { cursor: pointer; }
       figcaption { font-size: 0.875rem; color: var(--muted); }
 
       @media (max-width: 64rem) {
@@ -194,7 +195,7 @@
             <p class="links"><a href="https://wise-study.getlatentic.com/try">Try the agent</a></p>
           </div>
           <figure>
-            <a class="shot" href="/phd/wise-1-agent.jpg"><img src="/phd/wise-1-agent.jpg" width="2560" height="1800" alt="The WISE study: an economics task with the student's plan in the middle and the AI agent on the right, declining to give the answer and asking the student to compare the options step by step." loading="lazy" /></a>
+            <div class="shot"><video src="/phd/wise-demo.mp4" poster="/phd/wise-demo.jpg" width="1280" height="900" autoplay muted loop playsinline preload="metadata" aria-label="The WISE agent: a student asks for the answer, the agent asks for their steps, then the student tries a step and the agent questions it."></video></div>
             <figcaption>The agent asks for the student's steps instead of giving the answer.</figcaption>
           </figure>
         </article>
@@ -218,5 +219,11 @@
         </article>
       </main>
     </div>
+    <script>
+      if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        for (const v of document.querySelectorAll("video[autoplay]")) { v.removeAttribute("autoplay"); v.pause(); v.controls = true; }
+      }
+      for (const v of document.querySelectorAll("video[muted]")) v.addEventListener("click", () => (v.paused ? v.play() : v.pause()));
+    </script>
   </body>
 </html>
