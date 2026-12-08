@@ -7,218 +7,128 @@
     <meta name="description" content="Tosin Amuda: PhD applications in AI in education, 2027 entry." />
     <!--%og%-->
     <link rel="icon" href="/icon.png" type="image/png" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap" />
+    <link rel="preload" href="/fonts/spectral-400.woff2" as="font" type="font/woff2" crossorigin />
     <style>
+      @font-face { font-family: "Spectral"; src: url("/fonts/spectral-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+      @font-face { font-family: "Spectral"; src: url("/fonts/spectral-500.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+
       :root {
         color-scheme: light;
-        --page: #ffffff;
-        --side: #eef3f8;
-        --line: #dfe5ec;
-        --ink: #14181f;
-        --muted: #5a6472;
-        --accent: #1f5f99;
-        --shot-bg: #f4f7fa;
+        --ink: #1b1b1b;
+        --muted: #6b6b6b;
+        --hair: #e6e6e6;
+        --serif: "Spectral", Georgia, serif;
+        --sans: ui-sans-serif, -apple-system, "Segoe UI", system-ui, sans-serif;
+        --text: 40rem;
+        --wide: 60rem;
       }
       * { box-sizing: border-box; }
       body {
         margin: 0;
-        background: var(--page);
+        background: #fff;
         color: var(--ink);
-        font: 1rem/1.55 "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+        font: 1.1875rem/1.6 var(--serif);
+        -webkit-font-smoothing: antialiased;
       }
-      a { color: var(--accent); text-underline-offset: 0.2em; }
-      a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
-      img { display: block; width: 100%; height: auto; }
+      main { padding: 6rem 1.5rem 5rem; }
+      .text { max-width: var(--text); margin-inline: auto; }
+      .wide { max-width: var(--wide); margin-inline: auto; }
 
-      .layout {
-        display: grid;
-        grid-template-columns: minmax(18rem, 26rem) 1fr;
-        min-height: 100vh;
-      }
+      a { color: inherit; text-decoration-color: #b5b5b5; text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
+      a:hover { text-decoration-color: currentColor; }
+      a:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 2px; }
 
-      .side { background: var(--side); padding: 4.5rem 3rem; }
-      .side-inner { position: sticky; top: 4.5rem; }
-      .bar { width: 3.5rem; height: 0.375rem; background: var(--accent); margin-bottom: 2.5rem; }
-      h1 {
-        margin: 0;
-        font-size: clamp(2.75rem, 5vw, 4.25rem);
-        font-weight: 800;
-        line-height: 1;
-        letter-spacing: -0.03em;
-      }
-      .sub { margin: 1.5rem 0 0; font-size: 1.25rem; line-height: 1.4; color: #2b3340; }
-      .side hr { border: 0; border-top: 1px solid #c9d3de; margin: 2rem 0; }
-      .aim { margin: 0; font-size: 1.125rem; line-height: 1.6; }
-      .label { color: var(--accent); font-weight: 700; }
-      .contact { margin: 0; font-size: 1.125rem; }
-      .contact a { color: var(--ink); text-decoration-color: #9fb0c3; }
-      .contact a:hover { color: var(--accent); }
+      h1 { margin: 0 0 1.5rem; font-size: 2.25rem; font-weight: 500; line-height: 1.15; letter-spacing: -0.01em; }
+      p { margin: 0 0 1rem; }
+      .meta { font: 0.875rem/1.5 var(--sans); color: var(--muted); }
+      .contact { margin-top: 1.5rem; }
+      .contact a + a { margin-left: 1rem; }
 
-      .toc { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem; }
-      .toc a { display: flex; justify-content: space-between; gap: 1rem; color: var(--ink); text-decoration: none; font-weight: 500; padding: 0.375rem 0; border-bottom: 1px solid #d5dee8; }
-      .toc a span { color: var(--muted); font-weight: 400; font-size: 0.875rem; }
-      .toc a:hover { color: var(--accent); }
+      section { margin-top: 6rem; }
+      h2 { margin: 0 0 0.25rem; font-size: 1.5rem; font-weight: 500; line-height: 1.3; }
+      section .meta { margin-bottom: 1rem; }
+      .links { font: 0.9375rem/1.5 var(--sans); }
+      .links a + a { margin-left: 1.25rem; }
 
-      .projects {
-        padding: 2.5rem 3rem 4rem;
-        display: grid;
-        gap: 2rem;
-        align-content: start;
-        max-width: 80rem;
-      }
-      .project {
-        border: 1px solid var(--line);
-        border-radius: 1rem;
-        display: grid;
-        grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.5fr);
-        overflow: hidden;
-        scroll-margin-top: 2rem;
-      }
-      .about { padding: 2.25rem 2rem 2rem 2.25rem; }
-      .eyebrow {
-        display: inline-block;
-        margin: 0 0 1rem;
-        padding: 0.25rem 0.625rem;
-        border-radius: 999px;
-        background: var(--side);
-        color: var(--accent);
-        font-size: 0.8125rem;
-        font-weight: 500;
-      }
-      .project h2 {
-        margin: 0;
-        font-size: 2rem;
-        font-weight: 800;
-        letter-spacing: -0.025em;
-        line-height: 1.1;
-      }
-      .kind { margin: 0.375rem 0 1.25rem; color: var(--muted); font-size: 0.9375rem; }
-      .project p { margin: 0 0 1rem; }
-      .result {
-        border-left: 3px solid var(--accent);
-        padding-left: 0.875rem;
-        font-weight: 500;
-      }
-      .links { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.5rem; }
-      .links a {
-        padding: 0.5rem 0.875rem;
-        border: 1px solid #c9d3de;
-        border-radius: 0.5rem;
-        color: var(--ink);
-        text-decoration: none;
-        font-weight: 500;
-        font-size: 0.9375rem;
-      }
-      .links a:hover { border-color: var(--accent); color: var(--accent); }
+      figure { margin: 2.25rem auto 0; }
+      .media { display: grid; gap: 1.5rem; align-items: start; }
+      .media.duo { grid-template-columns: 1fr minmax(0, 15rem); }
+      .frame { border: 1px solid var(--hair); border-radius: 0.375rem; overflow: hidden; background: #fafafa; }
+      .frame.phone { border-radius: 1.5rem; }
+      img, video { display: block; width: 100%; height: auto; }
+      video { cursor: pointer; }
+      figcaption { margin-top: 0.75rem; font: 0.875rem/1.5 var(--sans); color: var(--muted); }
 
-      figure {
-        margin: 0;
-        background: var(--side);
-        padding: 2rem;
-        display: grid;
-        align-content: center;
-        gap: 0.75rem;
-      }
-      .duo { display: grid; grid-template-columns: 1fr 0.4fr; gap: 1rem; align-items: center; }
-      .shot {
-        display: block;
-        border-radius: 0.5rem;
-        overflow: hidden;
-        background: var(--page);
-        box-shadow: 0 1px 2px rgb(20 24 31 / 0.06), 0 12px 32px -12px rgb(20 24 31 / 0.22);
-      }
-      .shot.phone { border-radius: 1.25rem; border: 6px solid var(--ink); }
-      .shot video { display: block; width: 100%; height: auto; }
-      .shot video { cursor: pointer; }
-      figcaption { font-size: 0.875rem; color: var(--muted); }
+      footer { margin-top: 7rem; padding-top: 1.5rem; border-top: 1px solid var(--hair); }
 
-      @media (max-width: 64rem) {
-        .layout { grid-template-columns: 1fr; }
-        .side { padding: 3rem 1.5rem 2rem; }
-        .side-inner { position: static; }
-        .projects { padding: 1.5rem 1rem 3rem; }
-        .project { grid-template-columns: 1fr; }
-        .about { padding: 1.5rem; }
-        figure { padding: 1rem; }
+      @media (max-width: 40rem) {
+        main { padding-top: 3.5rem; }
+        h1 { font-size: 1.875rem; }
+        section { margin-top: 4.5rem; }
+        .media.duo { grid-template-columns: 1fr; }
+        .frame.phone { max-width: 16rem; }
       }
     </style>
   </head>
   <body>
-    <div class="layout">
-      <aside class="side">
-        <div class="side-inner">
-          <div class="bar" aria-hidden="true"></div>
-          <h1>Tosin<br />Amuda</h1>
-          <p class="sub">PhD applications, 2027 entry, AI in education.</p>
-          <hr />
-          <p class="aim"><span class="label">Aim:</span> an AI teaching assistant that teaches from a curriculum standard and the teacher's lesson plans, follows what each student knows across lessons, and hands back to the teacher when it should.</p>
-          <hr />
-          <ul class="toc">
-            <li><a href="#calm">CALM <span>2026</span></a></li>
-            <li><a href="#wise">WISE–IIE <span>2026–27</span></a></li>
-            <li><a href="#graspy">Graspy <span>2025</span></a></li>
-          </ul>
-          <hr />
-          <p class="contact"><span class="label">Contact:</span>
-            <a href="mailto:tosin@tosinamuda.com">email</a>,
-            <a href="https://github.com/tosinamuda">GitHub</a>,
-            <a href="https://linkedin.com/in/tosinamuda">LinkedIn</a>.
-          </p>
+    <main>
+      <header class="text">
+        <h1>Tosin Amuda</h1>
+        <p>I am applying for PhDs in AI in education, starting in 2027.</p>
+        <p>I want to build an AI teaching assistant that teaches from a curriculum standard and the teacher's lesson plans, follows what each student knows across lessons, and hands back to the teacher when it should. These three projects are where that started.</p>
+        <p class="contact meta">
+          <a href="mailto:tosin@tosinamuda.com">tosin@tosinamuda.com</a>
+          <a href="https://github.com/tosinamuda">GitHub</a>
+          <a href="https://linkedin.com/in/tosinamuda">LinkedIn</a>
+        </p>
+      </header>
+
+      <section id="calm" aria-labelledby="calm-title">
+        <div class="text">
+          <h2 id="calm-title">CALM</h2>
+          <p class="meta">Research · MSc dissertation, University of Lagos · 2026</p>
+          <p>A teacher-in-the-loop, multi-agent system that creates and adapts learning material from the teacher's lesson plans, following the Nigerian junior secondary mathematics curriculum. Blind raters scored it higher on lesson-context alignment than a baseline given only the lesson objectives.</p>
+          <p class="links"><a href="https://calm.getlatentic.com/">Live app</a><a href="https://github.com/getlatentic/calm">Code</a></p>
         </div>
-      </aside>
+        <figure class="wide">
+          <div class="frame"><img src="/phd/calm-3-adapted.jpg" width="2048" height="1600" alt="CALM: a revision note for one learner after the class test, with a section that reinforces BODMAS. On the right the teacher can approve it, reject it or ask for changes." loading="lazy" /></div>
+          <figcaption>A learner's revision note, waiting for the teacher to approve it.</figcaption>
+        </figure>
+      </section>
 
-      <main class="projects">
-        <article class="project" id="calm" aria-labelledby="calm-title">
-          <div class="about">
-            <p class="eyebrow">Research</p>
-            <h2 id="calm-title">CALM</h2>
-            <p class="kind">MSc dissertation, University of Lagos, 2026</p>
-            <p>A teacher-in-the-loop, multi-agent system that creates and adapts learning material from the teacher's lesson plans, following the Nigerian junior secondary mathematics curriculum.</p>
-            <p class="result">Blind raters scored it higher on lesson-context alignment than a baseline given only the lesson objectives.</p>
-            <p class="links"><a href="https://calm.getlatentic.com/">Live app</a><a href="https://github.com/getlatentic/calm">Code</a></p>
-          </div>
-          <figure>
-            <a class="shot" href="/phd/calm-3-adapted.jpg"><img src="/phd/calm-3-adapted.jpg" width="2048" height="1600" alt="CALM: a revision note for one learner after the class test, with a section that reinforces BODMAS. On the right the teacher can approve it, reject it or ask for changes." loading="lazy" /></a>
-            <figcaption>A learner's revision note, waiting for the teacher to approve it.</figcaption>
-          </figure>
-        </article>
+      <section id="wise" aria-labelledby="wise-title">
+        <div class="text">
+          <h2 id="wise-title">WISE–IIE</h2>
+          <p class="meta">Research · co-investigator · 2026–2027</p>
+          <p>A study with 120 university students at the University of Lagos on whether scaffolded use of generative AI builds or bypasses their computational thinking. I designed the methodology and the AI agent students work with.</p>
+          <p class="links"><a href="https://wise-study.getlatentic.com/try">Try the agent</a></p>
+        </div>
+        <figure class="wide">
+          <div class="frame"><video src="/phd/wise-demo.mp4" poster="/phd/wise-demo.jpg" width="1280" height="900" autoplay muted loop playsinline preload="metadata" aria-label="The WISE agent: a student asks for the answer, the agent asks for their steps, then the student tries a step and the agent questions it."></video></div>
+          <figcaption>The student asks for the answer; the agent asks for their steps instead.</figcaption>
+        </figure>
+      </section>
 
-        <article class="project" id="wise" aria-labelledby="wise-title">
-          <div class="about">
-            <p class="eyebrow">Research</p>
-            <h2 id="wise-title">WISE–IIE</h2>
-            <p class="kind">Co-investigator, 2026–2027</p>
-            <p>A study with 120 university students at the University of Lagos on whether scaffolded use of generative AI builds or bypasses their computational thinking.</p>
-            <p class="result">I designed the methodology and the AI agent students work with.</p>
-            <p class="links"><a href="https://wise-study.getlatentic.com/try">Try the agent</a></p>
+      <section id="graspy" aria-labelledby="graspy-title">
+        <div class="text">
+          <h2 id="graspy-title">Graspy</h2>
+          <p class="meta">Applied AI · web and Android · 2025</p>
+          <p>An AI tutor that writes lessons for a learner's country and class and teaches them in English, Yoruba or Nigerian Pidgin, with a voice tutor for young children. Top 10, Federal Government of Nigeria AI Developer Challenge 2026.</p>
+          <p class="links"><a href="https://graspy.getlatentic.com/">Live app</a><a href="https://github.com/getlatentic/graspy">Code</a></p>
+        </div>
+        <figure class="wide">
+          <div class="media duo">
+            <div class="frame"><img src="/phd/graspy-2-lesson.jpg" width="2120" height="1600" alt="A Graspy JSS 1 maths lesson on large whole numbers, with a checkpoint question and the tutor beside it." loading="lazy" /></div>
+            <div class="frame phone"><img src="/phd/graspy-1-voice.jpg" width="780" height="1688" alt="Graspy's voice tutor, Aunty Chioma, asking a nursery child to say A to E." loading="lazy" /></div>
           </div>
-          <figure>
-            <div class="shot"><video src="/phd/wise-demo.mp4" poster="/phd/wise-demo.jpg" width="1280" height="900" autoplay muted loop playsinline preload="metadata" aria-label="The WISE agent: a student asks for the answer, the agent asks for their steps, then the student tries a step and the agent questions it."></video></div>
-            <figcaption>The agent asks for the student's steps instead of giving the answer.</figcaption>
-          </figure>
-        </article>
+          <figcaption>A lesson with a checkpoint question, and the voice tutor on a phone.</figcaption>
+        </figure>
+      </section>
 
-        <article class="project" id="graspy" aria-labelledby="graspy-title">
-          <div class="about">
-            <p class="eyebrow">Applied AI</p>
-            <h2 id="graspy-title">Graspy</h2>
-            <p class="kind">Web and Android, 2025</p>
-            <p>An AI tutor that writes lessons for a learner's country and class and teaches them in English, Yoruba or Nigerian Pidgin, with a voice tutor for young children.</p>
-            <p class="result">Top 10, Federal Government of Nigeria AI Developer Challenge 2026.</p>
-            <p class="links"><a href="https://graspy.getlatentic.com/">Live app</a><a href="https://github.com/getlatentic/graspy">Code</a></p>
-          </div>
-          <figure>
-            <div class="duo">
-              <a class="shot" href="/phd/graspy-2-lesson.jpg"><img src="/phd/graspy-2-lesson.jpg" width="2120" height="1600" alt="A Graspy JSS 1 maths lesson on large whole numbers, with a checkpoint question and the tutor beside it." loading="lazy" /></a>
-              <a class="shot phone" href="/phd/graspy-1-voice.jpg"><img src="/phd/graspy-1-voice.jpg" width="780" height="1688" alt="Graspy's voice tutor, Aunty Chioma, asking a nursery child to say A to E." loading="lazy" /></a>
-            </div>
-            <figcaption>A lesson with a checkpoint question; the voice tutor on a phone.</figcaption>
-          </figure>
-        </article>
-      </main>
-    </div>
+      <footer class="text meta">
+        <a href="/">tosinamuda.com</a>
+      </footer>
+    </main>
     <script>
       if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
         for (const v of document.querySelectorAll("video[autoplay]")) { v.removeAttribute("autoplay"); v.pause(); v.controls = true; }
