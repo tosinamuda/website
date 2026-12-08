@@ -32,7 +32,7 @@ function pageDefinitions() {
     { src: "index.html",   dest: "index.html",      title: site.name, description: site.description, url: "/" },
     { src: "about.html",   dest: "about.html",      title: `About | ${site.name}`,   description: "About Tosin Amuda. Software engineer at IBM, MSc on lesson-plan-driven personalised learning.", url: "/about" },
     { src: "research.html", dest: "research.html",  title: `Research | ${site.name}`, description: "Research by Tosin Amuda on AI tutors that teach to a curriculum and support the classroom teacher.", url: "/research" },
-    { src: "work.html",    dest: "work.html",       title: `Work | ${site.name}`,    description: "Applied projects, research, and experiments by Tosin Amuda.", url: "/work" },
+    { src: "work.html",    dest: "work.html",       title: `Work | ${site.name}`,    description: "Applied AI projects and open-source experiments by Tosin Amuda.", url: "/work" },
     { src: "contact.html", dest: "contact.html",    title: `Contact | ${site.name}`, description: "Best ways to reach Tosin Amuda.", url: "/contact" },
     { src: "blog.html",    dest: "blog/index.html", title: `Notes | ${site.name}`,   description: "Notes on engineering, AI, cloud, and personal reflections.", url: "/blog/" },
     // Cloudflare Pages serves index.html with a 200 for unmatched routes when no
