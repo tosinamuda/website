@@ -585,6 +585,7 @@
   }
   .cta .cta-primary::after { content: " \2192"; }
   .cta .cta-primary:hover { text-decoration: underline; text-underline-offset: 0.25em; }
+  .cta .cta-text:hover { text-decoration: underline; text-underline-offset: 0.25em; }
   .cta .cta-icon { display: inline-flex; color: var(--ink-3); }
   .cta .cta-icon:hover { color: var(--ink); }
   .cta .cta-icon svg { width: 1.125rem; height: 1.125rem; fill: currentColor; }
