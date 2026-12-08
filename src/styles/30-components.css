@@ -482,6 +482,10 @@
   .prose img {
     display: block;
   }
+  .prose figure.shot img {
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+  }
   .prose figcaption {
     font-family: var(--ui);
     font-size: var(--text-xs);

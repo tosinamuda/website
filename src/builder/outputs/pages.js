@@ -31,6 +31,7 @@ function pageDefinitions() {
   return [
     { src: "index.html",   dest: "index.html",      title: site.name, description: site.description, url: "/" },
     { src: "about.html",   dest: "about.html",      title: `About | ${site.name}`,   description: "About Tosin Amuda. Software engineer at IBM, MSc on lesson-plan-driven personalised learning.", url: "/about" },
+    { src: "phd.html",     dest: "phd.html",       title: `PhD applications | ${site.name}`, description: "Tosin Amuda: PhD applications in AI in education, 2027 entry.", url: "/phd" },
     { src: "research.html", dest: "research.html",  title: `Research | ${site.name}`, description: "Research by Tosin Amuda on AI tutors that teach to a curriculum and support the classroom teacher.", url: "/research" },
     { src: "work.html",    dest: "work.html",       title: `Work | ${site.name}`,    description: "Applied AI projects and open-source experiments by Tosin Amuda.", url: "/work" },
     { src: "contact.html", dest: "contact.html",    title: `Contact | ${site.name}`, description: "Best ways to reach Tosin Amuda.", url: "/contact" },

@@ -8,6 +8,7 @@ import { ROOT } from "./config.js";
 const REQUIRED = [
   "dist/index.html",
   "dist/about.html",
+  "dist/phd.html",
   "dist/research.html",
   "dist/work.html",
   "dist/contact.html",
