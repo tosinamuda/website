@@ -7,193 +7,225 @@
     <meta name="description" content="Tosin Amuda: PhD applications in AI in education, 2027 entry." />
     <!--%og%-->
     <link rel="icon" href="/icon.png" type="image/png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Caveat:wght@600&display=swap" />
     <link rel="preload" href="/fonts/spectral-500.woff2" as="font" type="font/woff2" crossorigin />
     <style>
       @font-face { font-family: "Spectral"; src: url("/fonts/spectral-500.woff2") format("woff2"); font-weight: 500; font-display: swap; }
-      @font-face { font-family: "Spectral"; src: url("/fonts/spectral-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+      @font-face { font-family: "JetBrains Mono"; src: url("/fonts/jetbrains-mono.woff2") format("woff2"); font-display: swap; }
 
+      /* An exercise book: ruled paper, a red margin, biro ink, and the teacher's red pen. */
       :root {
         color-scheme: light;
-        --ink: #13212b;
-        --ink-2: #4a5963;
-        --ink-3: #7a8790;
-        --paper: #f6f4ef;
-        --card: #ffffff;
-        --line: #e3dfd6;
-        --night: #0f1d26;
-        --accent: #d98e2f;
-        --link: #1f6f99;
-        --serif: "Spectral", Georgia, serif;
-        --sans: ui-sans-serif, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-        --wrap: min(72rem, 100% - 3rem);
+        --paper: #fdfdfb;
+        --rule: #dce6f2;
+        --margin: #d9534f;
+        --ink: #1a2540;
+        --graphite: #5b6577;
+        --biro: #2348a6;
+        --display: "Spectral", Georgia, serif;
+        --body: "Atkinson Hyperlegible", ui-sans-serif, system-ui, sans-serif;
+        --hand: "Caveat", "Bradley Hand", cursive;
+        --mono: "JetBrains Mono", ui-monospace, monospace;
+        --gutter: 7rem;
+        --line: 2rem;
       }
       * { box-sizing: border-box; }
-      body { margin: 0; background: var(--paper); color: var(--ink); font: 1.0625rem/1.6 var(--sans); }
-      a { color: var(--link); text-underline-offset: 0.2em; }
-      img { display: block; max-width: 100%; height: auto; }
-      .wrap { width: var(--wrap); margin-inline: auto; }
-      .label { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); }
+      html { scroll-behavior: smooth; }
+      @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font: 1.0625rem/1.65 var(--body);
+      }
+      a { color: var(--biro); text-underline-offset: 0.2em; }
+      a:focus-visible { outline: 2px solid var(--biro); outline-offset: 3px; border-radius: 2px; }
+      img { display: block; width: 100%; height: auto; }
 
-      /* hero */
-      .hero { background: var(--night); color: #eef2f4; padding: 4.5rem 0 5rem; }
-      .hero .wrap { display: grid; gap: 3rem; grid-template-columns: 1.1fr 1fr; align-items: center; }
-      .hero h1 { font: 500 clamp(2.5rem, 5vw, 3.75rem)/1.05 var(--serif); margin: 0.75rem 0 1.25rem; }
-      .hero p { color: #c4ced4; font-size: 1.1875rem; max-width: 34rem; margin: 0 0 2rem; }
-      .hero nav { display: flex; flex-wrap: wrap; gap: 0.75rem; }
-      .hero nav a { color: #eef2f4; text-decoration: none; border: 1px solid #3a4b56; border-radius: 999px; padding: 0.45rem 1rem; font-size: 0.9375rem; }
-      .hero nav a:hover { border-color: var(--accent); }
-      .hero nav a.primary { background: var(--accent); border-color: var(--accent); color: var(--night); font-weight: 600; }
-      .collage { position: relative; aspect-ratio: 5 / 4; }
-      .collage .frame { position: absolute; }
-      .collage .back { inset: 0 18% 22% 0; }
-      .collage .front { inset: 30% 0 0 30%; }
+      /* The margin runs the full height of the page; years and labels sit in it. */
+      .book {
+        max-width: 76rem;
+        margin-inline: auto;
+        padding: 0 2rem 4rem calc(var(--gutter) + 2rem);
+        position: relative;
+      }
+      .book::before {
+        content: "";
+        position: absolute;
+        top: 0; bottom: 0;
+        left: var(--gutter);
+        border-left: 2px solid var(--margin);
+        opacity: 0.75;
+      }
+      .in-margin {
+        position: absolute;
+        left: calc(-1 * (var(--gutter) + 2rem));
+        width: calc(var(--gutter) - 1rem);
+        text-align: right;
+        font: 0.8125rem/var(--line) var(--mono);
+        color: var(--margin);
+      }
 
-      /* screenshot frame */
-      .frame { background: var(--card); border-radius: 0.75rem; overflow: hidden; box-shadow: 0 1.5rem 3rem -1rem rgb(0 0 0 / 0.35), 0 0 0 1px rgb(0 0 0 / 0.06); }
-      .frame::before { content: ""; display: block; height: 1.75rem; background: #eceae4 radial-gradient(circle at 1rem 50%, #d5d1c7 0.25rem, transparent 0.27rem) , radial-gradient(circle at 1.75rem 50%, #d5d1c7 0.25rem, transparent 0.27rem), radial-gradient(circle at 2.5rem 50%, #d5d1c7 0.25rem, transparent 0.27rem); background-color: #eceae4; }
-      .frame img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+      /* Lesson note */
+      .note {
+        position: relative;
+        padding: 4.5rem 0 3.5rem;
+      }
+      .note::before {
+        content: "";
+        position: absolute;
+        inset: 0 -2rem 0 calc(-1 * (var(--gutter) + 2rem));
+        z-index: -1;
+        background-image: repeating-linear-gradient(to bottom, transparent 0 calc(var(--line) - 1px), var(--rule) calc(var(--line) - 1px) var(--line));
+        background-position: 0 0.95rem;
+      }
+      .note dl { display: grid; grid-template-columns: 11rem 1fr; margin: 0; }
+      .note dt { font: 0.8125rem/var(--line) var(--mono); color: var(--graphite); text-transform: uppercase; letter-spacing: 0.06em; }
+      .note dd { margin: 0 0 var(--line); line-height: var(--line); }
+      .note .topic { font: 500 clamp(2rem, 4.6vw, 3.4rem)/1.12 var(--display); margin: 0; max-width: 22ch; }
+      .note .teacher { font-weight: 700; font-size: 1.25rem; }
+      .note .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1.5rem; margin: 0; }
+      .note .actions a { font-weight: 700; }
+      .note .actions .send { color: var(--paper); background: var(--biro); padding: 0.35rem 1rem; border-radius: 0.3rem; text-decoration: none; }
 
-      /* question */
-      .question { padding: 5rem 0 3rem; }
-      .question blockquote { margin: 1rem 0 0; font: 400 clamp(1.5rem, 3vw, 2.125rem)/1.3 var(--serif); max-width: 52rem; }
+      /* Red-pen annotation: the one hand-written element on the page. */
+      .pen {
+        font: 600 1.6rem/1.1 var(--hand);
+        color: var(--margin);
+        display: flex;
+        justify-content: flex-end;
+        align-items: flex-end;
+        gap: 0.4rem;
+        margin: 0 0 -0.2rem;
+      }
+      .pen svg { width: 3.2rem; height: 2.4rem; flex: none; stroke: var(--margin); fill: none; stroke-width: 2; stroke-linecap: round; }
 
-      /* path */
-      .path { padding: 1rem 0 5rem; }
-      .path ol { list-style: none; margin: 1.5rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; counter-reset: step; }
-      .path li { border-top: 2px solid var(--line); padding-top: 1rem; position: relative; }
-      .path li::before { content: ""; position: absolute; top: -0.45rem; left: 0; width: 0.8rem; height: 0.8rem; border-radius: 50%; background: var(--paper); border: 2px solid var(--accent); }
-      .path li:last-child::before { background: var(--accent); }
-      .path time { font-size: 0.8125rem; color: var(--ink-3); font-weight: 600; letter-spacing: 0.04em; }
-      .path h3 { font: 500 1.25rem/1.3 var(--serif); margin: 0.25rem 0 0.4rem; }
-      .path p { margin: 0; color: var(--ink-2); font-size: 0.9375rem; }
+      /* Work */
+      .work { position: relative; padding-top: 4rem; }
+      .work + .work { border-top: 1px solid var(--rule); margin-top: 1rem; }
+      .work header { display: grid; grid-template-columns: 1.3fr 1fr; gap: 1rem 3rem; align-items: end; margin-bottom: 1.5rem; }
+      .work h2 { font: 500 clamp(1.9rem, 3.2vw, 2.6rem)/1.1 var(--display); margin: 0 0 0.4rem; }
+      .work .kind { font: 0.8125rem/1.4 var(--mono); color: var(--graphite); text-transform: uppercase; letter-spacing: 0.06em; margin: 0 0 0.5rem; }
+      .work p { margin: 0 0 0.75rem; }
+      .work .result { font-weight: 700; }
+      .work .links a { font-weight: 700; margin-right: 1.25rem; }
+      .shot { border: 1px solid var(--rule); border-radius: 0.5rem; overflow: hidden; box-shadow: 0 1.25rem 2.5rem -1.5rem rgb(26 37 64 / 0.3); background: #fff; }
+      .duo { display: grid; grid-template-columns: 1fr 15rem; gap: 2rem; align-items: end; }
+      .phone { border: 0.45rem solid var(--ink); border-radius: 1.6rem; overflow: hidden; }
 
-      /* projects */
-      .project { padding: 4.5rem 0; border-top: 1px solid var(--line); }
-      .project .wrap { display: grid; gap: 3rem; grid-template-columns: 1fr 1.15fr; align-items: center; }
-      .project:nth-of-type(even) .text { order: 2; }
-      .project h2 { font: 500 clamp(1.75rem, 3vw, 2.25rem)/1.15 var(--serif); margin: 0.5rem 0 0.35rem; }
-      .project .meta { color: var(--ink-3); font-size: 0.875rem; margin: 0 0 1.25rem; }
-      .project p { margin: 0 0 1rem; color: var(--ink-2); }
-      .project .result { border-left: 3px solid var(--accent); padding-left: 1rem; color: var(--ink); }
-      .project .links a { margin-right: 1.25rem; font-weight: 600; font-size: 0.9375rem; }
-      .shots { display: grid; gap: 1.25rem; }
-      .shots.mix { grid-template-columns: 2.4fr 1fr; align-items: center; }
-      .stack { display: grid; gap: 1.25rem; }
-      .frame.phone { border-radius: 1.75rem; border: 0.4rem solid var(--night); }
-      .frame.phone::before { display: none; }
+      footer { border-top: 1px solid var(--rule); margin-top: 5rem; padding-top: 1.5rem; color: var(--graphite); font-size: 0.9375rem; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; }
 
-      footer { background: var(--night); color: #c4ced4; padding: 3rem 0; font-size: 0.9375rem; }
-      footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; }
-      footer a { color: #eef2f4; }
-
-      @media (max-width: 48rem) {
-        .hero .wrap, .project .wrap { grid-template-columns: 1fr; }
-        .project:nth-of-type(even) .text { order: 0; }
-        .path ol { grid-template-columns: 1fr 1fr; }
-        .shots.mix { grid-template-columns: 1fr; }
-        .frame.phone { max-width: 16rem; margin-inline: auto; }
+      @media (max-width: 52rem) {
+        :root { --gutter: 0rem; }
+        .book { padding-left: 1.25rem; padding-right: 1.25rem; }
+        .book::before { display: none; }
+        .in-margin { position: static; display: block; text-align: left; width: auto; }
+        .note { border-left: 3px solid var(--margin); padding-left: 1rem; }
+        .note::before { inset: 0 -1.25rem 0 -1.25rem; }
+        .note dl, .work header, .duo { grid-template-columns: 1fr; }
+        .note dd { margin-bottom: 1rem; }
+        .phone { max-width: 15rem; }
+        .pen svg { display: none; }
+        .pen { justify-content: flex-start; margin-bottom: 0.5rem; }
       }
     </style>
   </head>
   <body>
-    <header class="hero">
-      <div class="wrap">
-        <div>
-          <p class="label">PhD applications · 2027 entry</p>
-          <h1>Tosin Amuda</h1>
-          <p>I build AI teaching assistants that teach from a curriculum standard and the teacher's lesson plans, and that work for the classroom teacher, not around them.</p>
-          <nav aria-label="Links">
-            <a class="primary" href="mailto:tosin@tosinamuda.com">Email me</a>
+    <main class="book">
+      <section class="note" aria-labelledby="topic">
+        <span class="in-margin">2027 entry</span>
+        <dl>
+          <dt>Lesson note</dt><dd>PhD applications, AI in education</dd>
+          <dt>Teacher</dt><dd class="teacher">Tosin Amuda</dd>
+          <dt>Topic</dt>
+          <dd><h1 class="topic" id="topic">Can a model learn to teach from the teacher's lesson plan?</h1></dd>
+          <dt>Objective</dt>
+          <dd>An AI teaching assistant that teaches from a curriculum standard and the teacher's lesson plans, follows what each student knows across lessons, and hands back to the teacher when it should.</dd>
+          <dt>Previous knowledge</dt>
+          <dd><a href="#calm">CALM</a>, my MSc · <a href="#wise">WISE–IIE</a>, a study I am co-investigator on · <a href="#graspy">Graspy</a>, an AI tutor I built</dd>
+          <dt>Contact</dt>
+          <dd class="actions">
+            <a class="send" href="mailto:tosin@tosinamuda.com">Email me</a>
             <a href="https://github.com/tosinamuda">GitHub</a>
             <a href="https://linkedin.com/in/tosinamuda">LinkedIn</a>
-            <a href="/">Notes</a>
-          </nav>
-        </div>
-        <div class="collage" aria-hidden="true">
-          <div class="frame back"><img src="/phd/calm-1-chat.jpg" alt="" width="2048" height="1600" /></div>
-          <div class="frame front"><img src="/phd/calm-3-adapted.jpg" alt="" width="2048" height="1600" /></div>
-        </div>
-      </div>
-    </header>
-
-    <main>
-      <section class="question">
-        <div class="wrap">
-          <p class="label">The question</p>
-          <blockquote>Can models learn to teach from a curriculum and the teacher's lesson plans directly, without the teacher writing prompts and rules, and keep track of what each student knows across lessons?</blockquote>
-        </div>
+          </dd>
+        </dl>
       </section>
 
-      <section class="path" aria-labelledby="path-title">
-        <div class="wrap">
-          <p class="label" id="path-title">How I got here</p>
-          <ol>
-            <li><time>2025</time><h3>Graspy</h3><p>An AI tutor in English, Yoruba and Pidgin. It showed me a model will invent a plausible curriculum, with no teacher in the loop.</p></li>
-            <li><time>2026</time><h3>CALM</h3><p>My MSc: the curriculum and the teacher's lesson plans as inputs, and the teacher's approval before anything reaches a learner.</p></li>
-            <li><time>2026–2027</time><h3>WISE–IIE</h3><p>Co-investigator on a study of whether scaffolded AI builds or bypasses students' thinking.</p></li>
-            <li><time>2027</time><h3>PhD</h3><p>Models that learn to teach from the curriculum, tested in UK and Nigerian secondary schools.</p></li>
-          </ol>
-        </div>
-      </section>
-
-      <section class="project" aria-labelledby="calm">
-        <div class="wrap">
-          <div class="text">
-            <p class="label">Research · MSc dissertation</p>
-            <h2 id="calm">CALM</h2>
-            <p class="meta">University of Lagos · defended November 2026</p>
+      <section class="work" id="calm" aria-labelledby="calm-title">
+        <span class="in-margin">2026</span>
+        <header>
+          <div>
+            <p class="kind">Research · MSc dissertation, University of Lagos</p>
+            <h2 id="calm-title">CALM</h2>
             <p>A teacher-in-the-loop, multi-agent system that creates and adapts learning material from the teacher's lesson plans, following the Nigerian junior secondary mathematics curriculum.</p>
+          </div>
+          <div>
             <p class="result">Blind raters scored it higher on lesson-context alignment than a baseline given only the lesson objectives.</p>
             <p class="links"><a href="https://calm.getlatentic.com/">Live app</a><a href="https://github.com/getlatentic/calm">Code</a></p>
           </div>
-          <div class="shots">
-            <div class="frame"><img src="/phd/calm-1-chat.jpg" width="2048" height="1600" alt="CALM: the teacher asks the agent to plan a JSS1 algebra lesson, and the approved lesson plan with its objectives and timed steps opens beside the chat." loading="lazy" /></div>
-            <div class="frame"><img src="/phd/calm-3-adapted.jpg" width="2048" height="1600" alt="CALM: a learner's revision note after the class test, with a section that reinforces BODMAS, waiting for the teacher to approve." loading="lazy" /></div>
-          </div>
+        </header>
+        <p class="pen">the teacher approves each learner's note
+          <svg viewBox="0 0 64 48" aria-hidden="true"><path d="M4 8 C 30 4, 52 14, 56 40" /><path d="M48 32 L56 41 L61 30" /></svg>
+        </p>
+        <div class="shot">
+          <img src="/phd/calm-3-adapted.jpg" width="2048" height="1600" alt="CALM: a revision note for one learner after the class test, with a section that reinforces BODMAS. On the right the teacher can approve it, reject it or ask for changes." loading="lazy" />
         </div>
       </section>
 
-      <section class="project" aria-labelledby="wise">
-        <div class="wrap">
-          <div class="text">
-            <p class="label">Research · co-investigator</p>
-            <h2 id="wise">WISE–IIE</h2>
-            <p class="meta">AI in Higher Education research grant, Phase Two · University of Lagos · 2026–2027</p>
-            <p>A study with 120 university students on whether scaffolded use of generative AI builds or bypasses their computational thinking.</p>
+      <section class="work" id="wise" aria-labelledby="wise-title">
+        <span class="in-margin">2026–27</span>
+        <header>
+          <div>
+            <p class="kind">Research · co-investigator, WISE–IIE AI in Higher Education grant</p>
+            <h2 id="wise-title">WISE–IIE</h2>
+            <p>A study with 120 university students at the University of Lagos on whether scaffolded use of generative AI builds or bypasses their computational thinking.</p>
+          </div>
+          <div>
             <p class="result">I designed the methodology and the AI agent students work with.</p>
             <p class="links"><a href="https://wise-study.getlatentic.com/try">Try the agent</a></p>
           </div>
-          <div class="shots">
-            <div class="frame"><img src="/phd/wise-try.jpg" width="700" height="1314" alt="The WISE study: a student picks a course and works on a task with the AI agent beside it." loading="lazy" /></div>
-          </div>
+        </header>
+        <p class="pen">it asks for the student's steps instead of giving the answer
+          <svg viewBox="0 0 64 48" aria-hidden="true"><path d="M4 8 C 30 4, 52 14, 56 40" /><path d="M48 32 L56 41 L61 30" /></svg>
+        </p>
+        <div class="shot">
+          <img src="/phd/wise-1-agent.jpg" width="2560" height="1800" alt="The WISE study: an economics task with the student's plan in the middle and the AI agent on the right, declining to give the answer and asking the student to compare the options step by step." loading="lazy" />
         </div>
       </section>
 
-      <section class="project" aria-labelledby="graspy">
-        <div class="wrap">
-          <div class="text">
-            <p class="label">Applied AI</p>
-            <h2 id="graspy">Graspy</h2>
-            <p class="meta">Web and Android · Top 10, Federal Government of Nigeria AI Developer Challenge 2026</p>
-            <p>An AI tutor that writes lessons for a learner's country and class and teaches them in English, Yoruba or Nigerian Pidgin, with a voice tutor for young children.</p>
+      <section class="work" id="graspy" aria-labelledby="graspy-title">
+        <span class="in-margin">2025</span>
+        <header>
+          <div>
+            <p class="kind">Applied AI · web and Android</p>
+            <h2 id="graspy-title">Graspy</h2>
+            <p>An AI tutor that writes lessons for a learner's country and class and teaches them in English, Yoruba or Nigerian Pidgin.</p>
+          </div>
+          <div>
+            <p class="result">Top 10, Federal Government of Nigeria AI Developer Challenge 2026.</p>
             <p class="links"><a href="https://graspy.getlatentic.com/">Live app</a><a href="https://github.com/getlatentic/graspy">Code</a></p>
           </div>
-          <div class="shots mix">
-            <div class="stack">
-              <div class="frame"><img src="/phd/graspy-2-lesson.jpg" width="2560" height="1600" alt="A Graspy JSS 1 maths lesson on large whole numbers, with a checkpoint question and the tutor beside it." loading="lazy" /></div>
-              <div class="frame"><img src="/phd/graspy-3-chat.jpg" width="2560" height="1600" alt="The Graspy tutor explaining why a billion has three more zeros than a million, with naira examples." loading="lazy" /></div>
-            </div>
-            <div class="frame phone"><img src="/phd/graspy-1-voice.jpg" width="780" height="1688" alt="Graspy's voice tutor, Aunty Chioma, asking a nursery child to say A to E." loading="lazy" /></div>
+        </header>
+        <p class="pen">a voice tutor for young children
+          <svg viewBox="0 0 64 48" aria-hidden="true"><path d="M4 8 C 30 4, 52 14, 56 40" /><path d="M48 32 L56 41 L61 30" /></svg>
+        </p>
+        <div class="duo">
+          <div class="shot">
+            <img src="/phd/graspy-2-lesson.jpg" width="2120" height="1600" alt="A Graspy JSS 1 maths lesson on large whole numbers, with a checkpoint question and the tutor beside it." loading="lazy" />
+          </div>
+          <div class="phone">
+            <img src="/phd/graspy-1-voice.jpg" width="780" height="1688" alt="Graspy's voice tutor, Aunty Chioma, asking a nursery child to say A to E." loading="lazy" />
           </div>
         </div>
       </section>
-    </main>
 
-    <footer>
-      <div class="wrap">
-        <span>Tosin Amuda · Bratislava and Lagos</span>
-        <span><a href="mailto:tosin@tosinamuda.com">tosin@tosinamuda.com</a> · <a href="/work">More work</a></span>
-      </div>
-    </footer>
+      <footer>
+        <span>Tosin Amuda</span>
+        <span><a href="mailto:tosin@tosinamuda.com">tosin@tosinamuda.com</a> · <a href="/work">All work</a> · <a href="/">Notes</a></span>
+      </footer>
+    </main>
   </body>
 </html>
