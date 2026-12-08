@@ -77,7 +77,10 @@
       .project .result { border-left: 3px solid var(--accent); padding-left: 1rem; color: var(--ink); }
       .project .links a { margin-right: 1.25rem; font-weight: 600; font-size: 0.9375rem; }
       .shots { display: grid; gap: 1.25rem; }
-      .shots.pair { grid-template-columns: 1fr 1fr; align-items: start; }
+      .shots.mix { grid-template-columns: 2.4fr 1fr; align-items: center; }
+      .stack { display: grid; gap: 1.25rem; }
+      .frame.phone { border-radius: 1.75rem; border: 0.4rem solid var(--night); }
+      .frame.phone::before { display: none; }
 
       footer { background: var(--night); color: #c4ced4; padding: 3rem 0; font-size: 0.9375rem; }
       footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; }
@@ -87,7 +90,8 @@
         .hero .wrap, .project .wrap { grid-template-columns: 1fr; }
         .project:nth-of-type(even) .text { order: 0; }
         .path ol { grid-template-columns: 1fr 1fr; }
-        .shots.pair { grid-template-columns: 1fr; }
+        .shots.mix { grid-template-columns: 1fr; }
+        .frame.phone { max-width: 16rem; margin-inline: auto; }
       }
     </style>
   </head>
@@ -106,8 +110,8 @@
           </nav>
         </div>
         <div class="collage" aria-hidden="true">
-          <div class="frame back"><img src="/phd/graspy-lesson.jpg" alt="" width="800" height="512" /></div>
-          <div class="frame front"><img src="/phd/calm-review.jpg" alt="" width="500" height="450" /></div>
+          <div class="frame back"><img src="/phd/calm-1-chat.jpg" alt="" width="2048" height="1600" /></div>
+          <div class="frame front"><img src="/phd/calm-3-adapted.jpg" alt="" width="2048" height="1600" /></div>
         </div>
       </div>
     </header>
@@ -143,7 +147,8 @@
             <p class="links"><a href="https://calm.getlatentic.com/">Live app</a><a href="https://github.com/getlatentic/calm">Code</a></p>
           </div>
           <div class="shots">
-            <div class="frame"><img src="/phd/calm-review.jpg" width="500" height="450" alt="CALM asks the teacher to approve a lesson note on mixed fractions before it reaches learners." loading="lazy" /></div>
+            <div class="frame"><img src="/phd/calm-1-chat.jpg" width="2048" height="1600" alt="CALM: the teacher asks the agent to plan a JSS1 algebra lesson, and the approved lesson plan with its objectives and timed steps opens beside the chat." loading="lazy" /></div>
+            <div class="frame"><img src="/phd/calm-3-adapted.jpg" width="2048" height="1600" alt="CALM: a learner's revision note after the class test, with a section that reinforces BODMAS, waiting for the teacher to approve." loading="lazy" /></div>
           </div>
         </div>
       </section>
@@ -173,9 +178,12 @@
             <p>An AI tutor that writes lessons for a learner's country and class and teaches them in English, Yoruba or Nigerian Pidgin, with a voice tutor for young children.</p>
             <p class="links"><a href="https://graspy.getlatentic.com/">Live app</a><a href="https://github.com/getlatentic/graspy">Code</a></p>
           </div>
-          <div class="shots pair">
-            <div class="frame"><img src="/phd/graspy-home.jpg" width="800" height="519" alt="Graspy home screen with a Primary 4 English course and the next topics." loading="lazy" /></div>
-            <div class="frame"><img src="/phd/graspy-lesson.jpg" width="800" height="512" alt="A Graspy lesson on short stories and fables." loading="lazy" /></div>
+          <div class="shots mix">
+            <div class="stack">
+              <div class="frame"><img src="/phd/graspy-2-lesson.jpg" width="2560" height="1600" alt="A Graspy JSS 1 maths lesson on large whole numbers, with a checkpoint question and the tutor beside it." loading="lazy" /></div>
+              <div class="frame"><img src="/phd/graspy-3-chat.jpg" width="2560" height="1600" alt="The Graspy tutor explaining why a billion has three more zeros than a million, with naira examples." loading="lazy" /></div>
+            </div>
+            <div class="frame phone"><img src="/phd/graspy-1-voice.jpg" width="780" height="1688" alt="Graspy's voice tutor, Aunty Chioma, asking a nursery child to say A to E." loading="lazy" /></div>
           </div>
         </div>
       </section>
