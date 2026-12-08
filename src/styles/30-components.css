@@ -576,26 +576,17 @@
   }
 
   /* Calls to action beside a project */
-  .cta { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-5); }
+  .cta { display: flex; align-items: center; gap: var(--space-5); margin-top: var(--space-4); }
   .cta a {
     font-family: var(--ui);
     font-size: var(--text-sm);
-    padding: var(--space-2) var(--space-4);
-    border: 1px solid var(--accent);
-    border-radius: 6px;
+    color: var(--accent);
     text-decoration: none;
   }
-  .cta .cta-primary { background: var(--accent); color: var(--paper); }
-  .cta .cta-primary:hover { background: color-mix(in srgb, var(--accent) 85%, black); }
-  .cta .cta-icon {
-    display: grid;
-    place-items: center;
-    padding: 0;
-    width: 2.375rem;
-    color: var(--ink);
-    border-color: var(--rule);
-  }
-  .cta .cta-icon:hover { color: var(--accent); border-color: var(--accent); }
+  .cta .cta-primary::after { content: " \2192"; }
+  .cta .cta-primary:hover { text-decoration: underline; text-underline-offset: 0.25em; }
+  .cta .cta-icon { display: inline-flex; color: var(--ink-3); }
+  .cta .cta-icon:hover { color: var(--ink); }
   .cta .cta-icon svg { width: 1.125rem; height: 1.125rem; fill: currentColor; }
 
   /* Demo video player bar, added by components/demo-video.js */
