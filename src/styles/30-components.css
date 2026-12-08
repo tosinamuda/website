@@ -575,6 +575,52 @@
     margin-top: var(--space-2);
   }
 
+  /* Calls to action beside a project */
+  .cta { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-5); }
+  .cta a {
+    font-family: var(--ui);
+    font-size: var(--text-sm);
+    padding: var(--space-2) var(--space-4);
+    border: 1px solid var(--accent);
+    border-radius: 6px;
+    text-decoration: none;
+  }
+  .cta .cta-primary { background: var(--accent); color: var(--paper); }
+  .cta .cta-primary:hover { background: color-mix(in srgb, var(--accent) 85%, black); }
+  .cta .cta-secondary { color: var(--accent); }
+  .cta .cta-secondary:hover { background: var(--accent-soft); }
+
+  /* Demo video player bar, added by components/demo-video.js */
+  .demo-frame { border: 1px solid var(--rule); border-radius: 6px; overflow: hidden; background: var(--rule-2); }
+  .project figure .demo-frame video { border: 0; border-radius: 0; }
+  .demo-bar {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-2) var(--space-3);
+    border-top: 1px solid var(--rule);
+    font-family: var(--ui);
+    font-size: var(--text-xs);
+    color: var(--ink-3);
+  }
+  .demo-toggle {
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    border: 1px solid var(--rule);
+    border-radius: 50%;
+    background: var(--paper);
+    color: var(--ink);
+    cursor: pointer;
+  }
+  .demo-toggle:hover { border-color: var(--accent); color: var(--accent); }
+  .demo-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .demo-toggle svg { width: 0.75rem; height: 0.75rem; fill: currentColor; }
+  .demo-progress { flex: 1; height: 3px; background: var(--rule); border-radius: 2px; overflow: hidden; }
+  .demo-progress span { display: block; height: 100%; width: 0; background: var(--accent); }
+  .demo-label { white-space: nowrap; letter-spacing: 0.06em; text-transform: uppercase; }
+
   /* Study card (used on /work for the MSc) */
   .study-title {
     font-family: var(--display);
