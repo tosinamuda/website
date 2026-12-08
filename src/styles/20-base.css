@@ -21,6 +21,7 @@
     padding: var(--space-14) var(--space-7) var(--space-30);
   }
   .wrap--wide { max-width: 920px; }
+  .wrap--full { max-width: 1200px; }
 
   ::selection { background: var(--accent-soft); color: var(--ink); }
 }

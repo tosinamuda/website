@@ -2,7 +2,7 @@
 // controls instead, and a click on any clip pauses or resumes it.
 const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-for (const video of document.querySelectorAll("figure.shot video")) {
+for (const video of document.querySelectorAll("figure video[autoplay]")) {
   if (reduceMotion) {
     video.removeAttribute("autoplay");
     video.pause();

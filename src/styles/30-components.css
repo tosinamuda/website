@@ -540,6 +540,41 @@
     border-top: 0;
   }
 
+  /* Project row: text beside its demo (/phd) */
+  .project {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+    gap: var(--space-10);
+    align-items: start;
+    padding: var(--space-10) 0;
+    border-top: 1px solid var(--rule);
+  }
+  .project:last-of-type { border-bottom: 1px solid var(--rule); }
+  .project h2 {
+    font-family: var(--display);
+    font-weight: var(--weight-medium);
+    font-size: var(--text-xl);
+    color: var(--ink);
+    margin: 0 0 var(--space-2);
+  }
+  .project p { margin: 0 0 var(--space-3); }
+  .project figure { margin: 0; }
+  .project figure img,
+  .project figure video {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+  }
+  .project figcaption {
+    font-family: var(--ui);
+    font-size: var(--text-xs);
+    line-height: var(--leading-snug);
+    color: var(--ink-3);
+    margin-top: var(--space-2);
+  }
+
   /* Study card (used on /work for the MSc) */
   .study-title {
     font-family: var(--display);
@@ -657,6 +692,7 @@
   }
   .prose .code-compare code-block { margin: 0; }
   @media (max-width: 720px) {
+    .project { grid-template-columns: 1fr; gap: var(--space-5); }
     .code-compare { grid-template-columns: 1fr; gap: var(--space-6); }
   }
 
