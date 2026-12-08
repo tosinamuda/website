@@ -7,53 +7,185 @@
     <meta name="description" content="Tosin Amuda: PhD applications in AI in education, 2027 entry." />
     <!--%og%-->
     <link rel="icon" href="/icon.png" type="image/png" />
-    <link rel="preload" href="/fonts/spectral-400.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/spectral-500.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="/assets/styles.css" />
-    <link rel="alternate" type="application/atom+xml" title="Tosin Amuda · Notes" href="/feed.xml" />
+    <style>
+      @font-face { font-family: "Spectral"; src: url("/fonts/spectral-500.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+      @font-face { font-family: "Spectral"; src: url("/fonts/spectral-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+
+      :root {
+        color-scheme: light;
+        --ink: #13212b;
+        --ink-2: #4a5963;
+        --ink-3: #7a8790;
+        --paper: #f6f4ef;
+        --card: #ffffff;
+        --line: #e3dfd6;
+        --night: #0f1d26;
+        --accent: #d98e2f;
+        --link: #1f6f99;
+        --serif: "Spectral", Georgia, serif;
+        --sans: ui-sans-serif, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        --wrap: min(72rem, 100% - 3rem);
+      }
+      * { box-sizing: border-box; }
+      body { margin: 0; background: var(--paper); color: var(--ink); font: 1.0625rem/1.6 var(--sans); }
+      a { color: var(--link); text-underline-offset: 0.2em; }
+      img { display: block; max-width: 100%; height: auto; }
+      .wrap { width: var(--wrap); margin-inline: auto; }
+      .label { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); }
+
+      /* hero */
+      .hero { background: var(--night); color: #eef2f4; padding: 4.5rem 0 5rem; }
+      .hero .wrap { display: grid; gap: 3rem; grid-template-columns: 1.1fr 1fr; align-items: center; }
+      .hero h1 { font: 500 clamp(2.5rem, 5vw, 3.75rem)/1.05 var(--serif); margin: 0.75rem 0 1.25rem; }
+      .hero p { color: #c4ced4; font-size: 1.1875rem; max-width: 34rem; margin: 0 0 2rem; }
+      .hero nav { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+      .hero nav a { color: #eef2f4; text-decoration: none; border: 1px solid #3a4b56; border-radius: 999px; padding: 0.45rem 1rem; font-size: 0.9375rem; }
+      .hero nav a:hover { border-color: var(--accent); }
+      .hero nav a.primary { background: var(--accent); border-color: var(--accent); color: var(--night); font-weight: 600; }
+      .collage { position: relative; aspect-ratio: 5 / 4; }
+      .collage .frame { position: absolute; }
+      .collage .back { inset: 0 18% 22% 0; }
+      .collage .front { inset: 30% 0 0 30%; }
+
+      /* screenshot frame */
+      .frame { background: var(--card); border-radius: 0.75rem; overflow: hidden; box-shadow: 0 1.5rem 3rem -1rem rgb(0 0 0 / 0.35), 0 0 0 1px rgb(0 0 0 / 0.06); }
+      .frame::before { content: ""; display: block; height: 1.75rem; background: #eceae4 radial-gradient(circle at 1rem 50%, #d5d1c7 0.25rem, transparent 0.27rem) , radial-gradient(circle at 1.75rem 50%, #d5d1c7 0.25rem, transparent 0.27rem), radial-gradient(circle at 2.5rem 50%, #d5d1c7 0.25rem, transparent 0.27rem); background-color: #eceae4; }
+      .frame img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+
+      /* question */
+      .question { padding: 5rem 0 3rem; }
+      .question blockquote { margin: 1rem 0 0; font: 400 clamp(1.5rem, 3vw, 2.125rem)/1.3 var(--serif); max-width: 52rem; }
+
+      /* path */
+      .path { padding: 1rem 0 5rem; }
+      .path ol { list-style: none; margin: 1.5rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; counter-reset: step; }
+      .path li { border-top: 2px solid var(--line); padding-top: 1rem; position: relative; }
+      .path li::before { content: ""; position: absolute; top: -0.45rem; left: 0; width: 0.8rem; height: 0.8rem; border-radius: 50%; background: var(--paper); border: 2px solid var(--accent); }
+      .path li:last-child::before { background: var(--accent); }
+      .path time { font-size: 0.8125rem; color: var(--ink-3); font-weight: 600; letter-spacing: 0.04em; }
+      .path h3 { font: 500 1.25rem/1.3 var(--serif); margin: 0.25rem 0 0.4rem; }
+      .path p { margin: 0; color: var(--ink-2); font-size: 0.9375rem; }
+
+      /* projects */
+      .project { padding: 4.5rem 0; border-top: 1px solid var(--line); }
+      .project .wrap { display: grid; gap: 3rem; grid-template-columns: 1fr 1.15fr; align-items: center; }
+      .project:nth-of-type(even) .text { order: 2; }
+      .project h2 { font: 500 clamp(1.75rem, 3vw, 2.25rem)/1.15 var(--serif); margin: 0.5rem 0 0.35rem; }
+      .project .meta { color: var(--ink-3); font-size: 0.875rem; margin: 0 0 1.25rem; }
+      .project p { margin: 0 0 1rem; color: var(--ink-2); }
+      .project .result { border-left: 3px solid var(--accent); padding-left: 1rem; color: var(--ink); }
+      .project .links a { margin-right: 1.25rem; font-weight: 600; font-size: 0.9375rem; }
+      .shots { display: grid; gap: 1.25rem; }
+      .shots.pair { grid-template-columns: 1fr 1fr; align-items: start; }
+
+      footer { background: var(--night); color: #c4ced4; padding: 3rem 0; font-size: 0.9375rem; }
+      footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; }
+      footer a { color: #eef2f4; }
+
+      @media (max-width: 48rem) {
+        .hero .wrap, .project .wrap { grid-template-columns: 1fr; }
+        .project:nth-of-type(even) .text { order: 0; }
+        .path ol { grid-template-columns: 1fr 1fr; }
+        .shots.pair { grid-template-columns: 1fr; }
+      }
+    </style>
   </head>
   <body>
-    <main class="wrap">
-      <site-header active="research"></site-header>
-
-      <p class="page-eyebrow">phd applications · 2027 entry</p>
-      <h1 class="page-title">Tosin Amuda</h1>
-
-      <p class="intro">I am applying for a PhD in AI in education. I want to build AI teaching assistants that teach from a curriculum standard and the teacher's lesson plans, and that support the classroom teacher rather than replace them.</p>
-
-      <div class="prose">
-        <h3>calm · msc dissertation</h3>
-        <p class="study-meta">University of Lagos · defended November 2026</p>
-        <figure class="shot">
-          <img src="/phd/calm-review.jpg" width="500" height="450" alt="CALM asks the teacher to approve a lesson note on mixed fractions before it reaches learners." loading="lazy" />
-          <figcaption>The teacher approves each lesson note before it reaches learners.</figcaption>
-        </figure>
-        <p>A teacher-in-the-loop, multi-agent system that creates and adapts learning material from the teacher's lesson plans, following the Nigerian junior secondary mathematics curriculum. Blind raters scored it higher on lesson-context alignment than a baseline given only the lesson objectives.</p>
-        <p><a href="https://calm.getlatentic.com/">calm.getlatentic.com</a> · <a href="https://github.com/getlatentic/calm">github</a></p>
-
-        <h3>wise–iie · co-investigator</h3>
-        <p class="study-meta">WISE–IIE AI in Higher Education research grant, Phase Two · University of Lagos · 2026–2027</p>
-        <p>A study with 120 university students on whether scaffolded use of generative AI builds or bypasses their computational thinking. I designed the methodology and the intervention tool.</p>
-
-        <h3>graspy · applied ai</h3>
-        <figure class="shot">
-          <img src="/phd/graspy-home.jpg" width="800" height="519" alt="Graspy home screen with a Primary 4 English course and the next topics." loading="lazy" />
-        </figure>
-        <figure class="shot">
-          <img src="/phd/graspy-lesson.jpg" width="800" height="512" alt="A Graspy lesson on short stories and fables." loading="lazy" />
-        </figure>
-        <p>An AI tutor that writes lessons for a learner's country and class and teaches them in English, Yoruba or Nigerian Pidgin, with a voice tutor for young children.</p>
-        <p><a href="https://graspy.getlatentic.com/">graspy.getlatentic.com</a> · <a href="https://github.com/getlatentic/graspy">github</a></p>
-
-        <h3>contact</h3>
-        <p><a href="mailto:tosin@tosinamuda.com">tosin@tosinamuda.com</a> · <a href="https://github.com/tosinamuda">github</a> · <a href="https://linkedin.com/in/tosinamuda">linkedin</a></p>
+    <header class="hero">
+      <div class="wrap">
+        <div>
+          <p class="label">PhD applications · 2027 entry</p>
+          <h1>Tosin Amuda</h1>
+          <p>I build AI teaching assistants that teach from a curriculum standard and the teacher's lesson plans, and that work for the classroom teacher, not around them.</p>
+          <nav aria-label="Links">
+            <a class="primary" href="mailto:tosin@tosinamuda.com">Email me</a>
+            <a href="https://github.com/tosinamuda">GitHub</a>
+            <a href="https://linkedin.com/in/tosinamuda">LinkedIn</a>
+            <a href="/">Notes</a>
+          </nav>
+        </div>
+        <div class="collage" aria-hidden="true">
+          <div class="frame back"><img src="/phd/graspy-lesson.jpg" alt="" width="800" height="512" /></div>
+          <div class="frame front"><img src="/phd/calm-review.jpg" alt="" width="500" height="450" /></div>
+        </div>
       </div>
+    </header>
 
-      <site-footer></site-footer>
+    <main>
+      <section class="question">
+        <div class="wrap">
+          <p class="label">The question</p>
+          <blockquote>Can models learn to teach from a curriculum and the teacher's lesson plans directly, without the teacher writing prompts and rules, and keep track of what each student knows across lessons?</blockquote>
+        </div>
+      </section>
+
+      <section class="path" aria-labelledby="path-title">
+        <div class="wrap">
+          <p class="label" id="path-title">How I got here</p>
+          <ol>
+            <li><time>2025</time><h3>Graspy</h3><p>An AI tutor in English, Yoruba and Pidgin. It showed me a model will invent a plausible curriculum, with no teacher in the loop.</p></li>
+            <li><time>2026</time><h3>CALM</h3><p>My MSc: the curriculum and the teacher's lesson plans as inputs, and the teacher's approval before anything reaches a learner.</p></li>
+            <li><time>2026–2027</time><h3>WISE–IIE</h3><p>Co-investigator on a study of whether scaffolded AI builds or bypasses students' thinking.</p></li>
+            <li><time>2027</time><h3>PhD</h3><p>Models that learn to teach from the curriculum, tested in UK and Nigerian secondary schools.</p></li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="project" aria-labelledby="calm">
+        <div class="wrap">
+          <div class="text">
+            <p class="label">Research · MSc dissertation</p>
+            <h2 id="calm">CALM</h2>
+            <p class="meta">University of Lagos · defended November 2026</p>
+            <p>A teacher-in-the-loop, multi-agent system that creates and adapts learning material from the teacher's lesson plans, following the Nigerian junior secondary mathematics curriculum.</p>
+            <p class="result">Blind raters scored it higher on lesson-context alignment than a baseline given only the lesson objectives.</p>
+            <p class="links"><a href="https://calm.getlatentic.com/">Live app</a><a href="https://github.com/getlatentic/calm">Code</a></p>
+          </div>
+          <div class="shots">
+            <div class="frame"><img src="/phd/calm-review.jpg" width="500" height="450" alt="CALM asks the teacher to approve a lesson note on mixed fractions before it reaches learners." loading="lazy" /></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="project" aria-labelledby="wise">
+        <div class="wrap">
+          <div class="text">
+            <p class="label">Research · co-investigator</p>
+            <h2 id="wise">WISE–IIE</h2>
+            <p class="meta">AI in Higher Education research grant, Phase Two · University of Lagos · 2026–2027</p>
+            <p>A study with 120 university students on whether scaffolded use of generative AI builds or bypasses their computational thinking.</p>
+            <p class="result">I designed the methodology and the AI agent students work with.</p>
+            <p class="links"><a href="https://wise-study.getlatentic.com/try">Try the agent</a></p>
+          </div>
+          <div class="shots">
+            <div class="frame"><img src="/phd/wise-try.jpg" width="700" height="1314" alt="The WISE study: a student picks a course and works on a task with the AI agent beside it." loading="lazy" /></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="project" aria-labelledby="graspy">
+        <div class="wrap">
+          <div class="text">
+            <p class="label">Applied AI</p>
+            <h2 id="graspy">Graspy</h2>
+            <p class="meta">Web and Android · Top 10, Federal Government of Nigeria AI Developer Challenge 2026</p>
+            <p>An AI tutor that writes lessons for a learner's country and class and teaches them in English, Yoruba or Nigerian Pidgin, with a voice tutor for young children.</p>
+            <p class="links"><a href="https://graspy.getlatentic.com/">Live app</a><a href="https://github.com/getlatentic/graspy">Code</a></p>
+          </div>
+          <div class="shots pair">
+            <div class="frame"><img src="/phd/graspy-home.jpg" width="800" height="519" alt="Graspy home screen with a Primary 4 English course and the next topics." loading="lazy" /></div>
+            <div class="frame"><img src="/phd/graspy-lesson.jpg" width="800" height="512" alt="A Graspy lesson on short stories and fables." loading="lazy" /></div>
+          </div>
+        </div>
+      </section>
     </main>
 
-    <script type="module" src="/components/site-header.js" defer crossorigin="anonymous"></script>
-    <script type="module" src="/components/site-footer.js" defer crossorigin="anonymous"></script>
+    <footer>
+      <div class="wrap">
+        <span>Tosin Amuda · Bratislava and Lagos</span>
+        <span><a href="mailto:tosin@tosinamuda.com">tosin@tosinamuda.com</a> · <a href="/work">More work</a></span>
+      </div>
+    </footer>
   </body>
 </html>
