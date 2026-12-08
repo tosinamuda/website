@@ -8,124 +8,56 @@
     <!--%og%-->
     <link rel="icon" href="/icon.png" type="image/png" />
     <link rel="preload" href="/fonts/spectral-400.woff2" as="font" type="font/woff2" crossorigin />
-    <style>
-      @font-face { font-family: "Spectral"; src: url("/fonts/spectral-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
-      @font-face { font-family: "Spectral"; src: url("/fonts/spectral-500.woff2") format("woff2"); font-weight: 500; font-display: swap; }
-
-      :root {
-        color-scheme: light;
-        --ink: #1b1b1b;
-        --muted: #6b6b6b;
-        --hair: #e6e6e6;
-        --serif: "Spectral", Georgia, serif;
-        --sans: ui-sans-serif, -apple-system, "Segoe UI", system-ui, sans-serif;
-        --text: 40rem;
-        --wide: 60rem;
-      }
-      * { box-sizing: border-box; }
-      body {
-        margin: 0;
-        background: #fff;
-        color: var(--ink);
-        font: 1.1875rem/1.6 var(--serif);
-        -webkit-font-smoothing: antialiased;
-      }
-      main { padding: 6rem 1.5rem 5rem; }
-      .text { max-width: var(--text); margin-inline: auto; }
-      .wide { max-width: var(--wide); margin-inline: auto; }
-
-      a { color: inherit; text-decoration-color: #b5b5b5; text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
-      a:hover { text-decoration-color: currentColor; }
-      a:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 2px; }
-
-      h1 { margin: 0 0 1.5rem; font-size: 2.25rem; font-weight: 500; line-height: 1.15; letter-spacing: -0.01em; }
-      p { margin: 0 0 1rem; }
-      .meta { font: 0.875rem/1.5 var(--sans); color: var(--muted); }
-      .contact { margin-top: 1.5rem; }
-      .contact a + a { margin-left: 1rem; }
-
-      section { margin-top: 6rem; }
-      h2 { margin: 0 0 0.25rem; font-size: 1.5rem; font-weight: 500; line-height: 1.3; }
-      section .meta { margin-bottom: 1rem; }
-      .links { font: 0.9375rem/1.5 var(--sans); }
-      .links a + a { margin-left: 1.25rem; }
-
-      figure { margin: 2.25rem auto 0; }
-      .frame { border: 1px solid var(--hair); border-radius: 0.375rem; overflow: hidden; background: #fafafa; }
-      img, video { display: block; width: 100%; height: auto; }
-      video { cursor: pointer; }
-      figcaption { margin-top: 0.75rem; font: 0.875rem/1.5 var(--sans); color: var(--muted); }
-
-      footer { margin-top: 7rem; padding-top: 1.5rem; border-top: 1px solid var(--hair); }
-
-      @media (max-width: 40rem) {
-        main { padding-top: 3.5rem; }
-        h1 { font-size: 1.875rem; }
-        section { margin-top: 4.5rem; }
-      }
-    </style>
+    <link rel="preload" href="/fonts/spectral-500.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/assets/styles.css" />
+    <link rel="alternate" type="application/atom+xml" title="Tosin Amuda · Notes" href="/feed.xml" />
   </head>
   <body>
-    <main>
-      <header class="text">
-        <h1>Tosin Amuda</h1>
-        <p>I am applying for PhDs in AI in education, starting in 2027.</p>
-        <p>I want to build an AI teaching assistant that teaches from a curriculum standard and the teacher's lesson plans, follows what each student knows across lessons, and hands back to the teacher when it should. These three projects are where that started.</p>
-        <p class="contact meta">
-          <a href="mailto:tosin@tosinamuda.com">tosin@tosinamuda.com</a>
-          <a href="https://github.com/tosinamuda">GitHub</a>
-          <a href="https://linkedin.com/in/tosinamuda">LinkedIn</a>
-        </p>
-      </header>
+    <main class="wrap">
+      <site-header></site-header>
 
-      <section id="calm" aria-labelledby="calm-title">
-        <div class="text">
-          <h2 id="calm-title">CALM</h2>
-          <p class="meta">Research · MSc dissertation, University of Lagos · 2026</p>
-          <p>A teacher-in-the-loop, multi-agent system that creates and adapts learning material from the teacher's lesson plans, following the Nigerian junior secondary mathematics curriculum. Blind raters scored it higher on lesson-context alignment than a baseline given only the lesson objectives.</p>
-          <p class="links"><a href="https://calm.getlatentic.com/">Live app</a><a href="https://github.com/getlatentic/calm">Code</a></p>
-        </div>
-        <figure class="wide">
-          <div class="frame"><img src="/phd/calm-3-adapted.jpg" width="2048" height="1600" alt="CALM: a revision note for one learner after the class test, with a section that reinforces BODMAS. On the right the teacher can approve it, reject it or ask for changes." loading="lazy" /></div>
+      <p class="page-eyebrow">phd applications</p>
+      <h1 class="page-title">PhD applications</h1>
+
+      <p class="intro">I am applying for PhDs in AI in education, starting in 2027. I want to build an AI teaching assistant that teaches from a curriculum standard and the teacher's lesson plans, follows what each student knows across lessons, and hands back to the teacher when it should.</p>
+
+      <p><a href="mailto:tosin@tosinamuda.com">tosin@tosinamuda.com</a> · <a href="https://github.com/tosinamuda">github</a> · <a href="https://linkedin.com/in/tosinamuda">linkedin</a></p>
+
+      <div class="prose">
+        <h3 id="calm">calm · msc dissertation</h3>
+        <p class="study-meta">Research · University of Lagos · 2026</p>
+        <p>A teacher-in-the-loop, multi-agent system that creates and adapts learning material from the teacher's lesson plans, following the Nigerian junior secondary mathematics curriculum. Blind raters scored it higher on lesson-context alignment than a baseline given only the lesson objectives.</p>
+        <p><a href="https://calm.getlatentic.com/">calm.getlatentic.com</a> · <a href="https://github.com/getlatentic/calm">github</a></p>
+        <figure class="shot">
+          <img src="/phd/calm-3-adapted.jpg" width="2048" height="1600" alt="CALM: a revision note for one learner after the class test, with a section that reinforces BODMAS. On the right the teacher can approve it, reject it or ask for changes." loading="lazy" />
           <figcaption>A learner's revision note, waiting for the teacher to approve it.</figcaption>
         </figure>
-      </section>
 
-      <section id="wise" aria-labelledby="wise-title">
-        <div class="text">
-          <h2 id="wise-title">WISE–IIE</h2>
-          <p class="meta">Research · co-investigator · 2026–2027</p>
-          <p>A study with 120 university students at the University of Lagos on whether scaffolded use of generative AI builds or bypasses their computational thinking. I designed the methodology and the AI agent students work with.</p>
-          <p class="links"><a href="https://wise-study.getlatentic.com/try">Try the agent</a></p>
-        </div>
-        <figure class="wide">
-          <div class="frame"><video src="/phd/wise-demo.mp4" poster="/phd/wise-demo.jpg" width="1280" height="900" autoplay muted loop playsinline preload="metadata" aria-label="The WISE agent: a student asks for the answer, the agent asks for their steps, then the student tries a step and the agent questions it."></video></div>
+        <h3 id="wise">wise–iie · computational thinking</h3>
+        <p class="study-meta">Research · co-investigator · University of Lagos · 2026–2027</p>
+        <p>A study with 120 university students on whether scaffolded use of generative AI builds or bypasses their computational thinking. I designed the methodology and the AI agent students work with.</p>
+        <p><a href="https://wise-study.getlatentic.com/try">try the agent</a></p>
+        <figure class="shot">
+          <video src="/phd/wise-demo.mp4" poster="/phd/wise-demo.jpg" width="1280" height="900" autoplay muted loop playsinline preload="metadata" aria-label="The WISE agent: a student asks for the answer, the agent asks for their steps, then the student tries a step and the agent questions it."></video>
           <figcaption>The student asks for the answer; the agent asks for their steps instead.</figcaption>
         </figure>
-      </section>
 
-      <section id="graspy" aria-labelledby="graspy-title">
-        <div class="text">
-          <h2 id="graspy-title">Graspy</h2>
-          <p class="meta">Applied AI · web and Android · 2025</p>
-          <p>An AI tutor that writes lessons for a learner's country and class and teaches them in English, Yoruba or Nigerian Pidgin, with a voice tutor for young children. Top 10, Federal Government of Nigeria AI Developer Challenge 2026.</p>
-          <p class="links"><a href="https://graspy.getlatentic.com/">Live app</a><a href="https://github.com/getlatentic/graspy">Code</a></p>
-        </div>
-        <figure class="wide">
-          <div class="frame"><video src="/phd/graspy-lesson-demo.mp4" poster="/phd/graspy-lesson-demo.jpg" width="1280" height="800" autoplay muted loop playsinline preload="metadata" aria-label="A Graspy JSS 1 maths lesson on large whole numbers: the learner answers a checkpoint question wrongly, is asked to read the slide again, then answers correctly."></video></div>
+        <h3 id="graspy">graspy · ai tutor</h3>
+        <p class="study-meta">Applied AI · web and Android · 2025</p>
+        <p>An AI tutor that writes lessons for a learner's country and class and teaches them in English, Yoruba or Nigerian Pidgin, with a voice tutor for young children. Top 10, Federal Government of Nigeria AI Developer Challenge 2026.</p>
+        <p><a href="https://graspy.getlatentic.com/">graspy.getlatentic.com</a> · <a href="https://github.com/getlatentic/graspy">github</a></p>
+        <figure class="shot">
+          <video src="/phd/graspy-lesson-demo.mp4" poster="/phd/graspy-lesson-demo.jpg" width="1280" height="800" autoplay muted loop playsinline preload="metadata" aria-label="A Graspy JSS 1 maths lesson on large whole numbers: the learner answers a checkpoint question wrongly, is asked to read the slide again, then answers correctly."></video>
           <figcaption>A learner gets a checkpoint wrong, then right.</figcaption>
         </figure>
-      </section>
+      </div>
 
-      <footer class="text meta">
-        <a href="/">tosinamuda.com</a>
-      </footer>
+      <site-footer></site-footer>
     </main>
-    <script>
-      if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
-        for (const v of document.querySelectorAll("video[autoplay]")) { v.removeAttribute("autoplay"); v.pause(); v.controls = true; }
-      }
-      for (const v of document.querySelectorAll("video[muted]")) v.addEventListener("click", () => (v.paused ? v.play() : v.pause()));
-    </script>
+
+    <script type="module" src="/components/site-header.js" defer crossorigin="anonymous"></script>
+    <script type="module" src="/components/site-footer.js" defer crossorigin="anonymous"></script>
+    <script type="module" src="/components/demo-video.js" defer crossorigin="anonymous"></script>
   </body>
 </html>
