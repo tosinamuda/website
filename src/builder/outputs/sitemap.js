@@ -6,7 +6,7 @@ import { escapeXml, slugify } from "../utils.js";
 
 /** @typedef {import("../articles.js").Article} Article */
 
-const STATIC_PAGES = ["/", "/about", "/work", "/contact", "/blog/"];
+const STATIC_PAGES = ["/", "/research", "/about", "/work", "/contact", "/blog/"];
 
 /**
  * Write the XML sitemap.
